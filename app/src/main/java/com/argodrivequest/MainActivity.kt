@@ -204,6 +204,18 @@ class MainActivity : ComponentActivity() {
             FeatureCollection.fromFeatures(emptyArray<Feature>())
         }
         style.getSourceAs<GeoJsonSource>(TRIP_SOURCE_ID)?.setGeoJson(collection)
+        if (stats.acceptedPoints.size >= 2) {
+            val boundsBuilder = org.maplibre.android.geometry.LatLngBounds.Builder()
+            stats.acceptedPoints.forEach { boundsBuilder.include(LatLng(it.latitude, it.longitude)) }
+            map?.animateCamera(CameraUpdateFactory.newLatLngBounds(boundsBuilder.build(), 72))
+        } else if (stats.acceptedPoints.size == 1) {
+            map?.animateCamera(
+                CameraUpdateFactory.newLatLngZoom(
+                    LatLng(stats.acceptedPoints.first().latitude, stats.acceptedPoints.first().longitude),
+                    16.0
+                )
+            )
+        }
     }
 
     private fun onTripToggle() {

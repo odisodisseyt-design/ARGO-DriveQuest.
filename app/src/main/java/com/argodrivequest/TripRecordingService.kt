@@ -25,6 +25,7 @@ class TripRecordingService : Service() {
     private var tripId: Long? = null
     private var lastSavedLocation: Location? = null
     private var lastSavedAt: Long = 0L
+    private var locationUpdatesRegistered = false
 
     private val listener = object : LocationListener {
         override fun onLocationChanged(location: Location) {
@@ -72,6 +73,7 @@ class TripRecordingService : Service() {
 
     @Suppress("MissingPermission")
     private fun requestLocationUpdates() {
+        if (locationUpdatesRegistered) return
         val fineGranted = ContextCompat.checkSelfPermission(
             this, Manifest.permission.ACCESS_FINE_LOCATION
         ) == PackageManager.PERMISSION_GRANTED
@@ -94,6 +96,7 @@ class TripRecordingService : Service() {
                 listener,
                 Looper.getMainLooper()
             )
+            locationUpdatesRegistered = true
         } catch (_: SecurityException) {
             sendStateBroadcast(recording = false, message = "Не удалось запустить GPS")
             finishRecording()
@@ -137,6 +140,7 @@ class TripRecordingService : Service() {
         } catch (_: Exception) {
             // Service may be stopping after location permission was revoked.
         }
+        locationUpdatesRegistered = false
         (tripId ?: database.activeTripId())?.let(database::finishTrip)
         tripId = null
         sendStateBroadcast(recording = false, message = "Поездка завершена")
@@ -194,7 +198,9 @@ class TripRecordingService : Service() {
         } catch (_: Exception) {
             // Ignore shutdown races.
         }
-        tripId?.let(database::finishTrip)
+        locationUpdatesRegistered = false
+        // Android may recreate a START_STICKY service; keep the active trip open.
+        // Explicit stop and permission failures close it through finishRecording().
         database.close()
         super.onDestroy()
     }
