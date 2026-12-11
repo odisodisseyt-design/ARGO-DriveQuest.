@@ -1,0 +1,58 @@
+# ARGO DriveQuest — Roadmap
+
+Last updated: 2026-12-11
+
+## Current milestone: Android foundation
+
+- [x] Create repository and document product direction.
+- [x] Add native Android/Compose project scaffold.
+- [x] Add MapLibre dependency (integration still pending).
+- [ ] Verify Gradle sync and debug build in Android Studio.
+- [ ] Add a map screen with a deliberately selected development style source.
+- [ ] Add runtime location permission flow.
+- [ ] Display current location and accuracy.
+- [ ] Add manual trip start/stop.
+- [ ] Implement foreground location service with persistent notification.
+- [ ] Persist timestamped GPS samples and trip metadata in Room.
+- [ ] Render recorded track on the map.
+
+## Milestone 2: trustworthy road discovery
+
+- [ ] Select and document a road-network data source and licensing model.
+- [ ] Evaluate Valhalla, OSRM and GraphHopper map matching on real sample traces.
+- [ ] Build a road-segment model with stable identifiers.
+- [ ] Filter poor accuracy, stationary drift, impossible jumps and non-driving transport.
+- [ ] Open only road segments supported by validated traces.
+- [ ] Award discovery XP once per unique segment.
+- [ ] Test in a real car and on multiple Android devices.
+
+## Milestone 3: offline foundation and routing
+
+- [ ] Validate an offline map package format and MapLibre loading path (PMTiles/MBTiles).
+- [ ] Define a sustainable map/style/tile distribution plan.
+- [ ] Add local place search.
+- [ ] Evaluate routing and route recalculation.
+- [ ] Add a basic route preview and safe, minimal driving screen.
+
+## Milestone 4: learning and progression
+
+- [ ] Build the Russian traffic-rules content model using verified, dated sources.
+- [ ] Add lessons, tests and explanations.
+- [ ] Add profile, XP, levels, achievements and three specializations.
+- [ ] Add safe, non-driving learning flows.
+
+## Milestone 5: personal map and garage
+
+- [ ] Add geotagged photos, notes and private places.
+- [ ] Add personal travel map and export/backup.
+- [ ] Add 3D garage and the starter VAZ-2114 model.
+- [ ] Add cosmetic vehicle customization.
+
+## Milestone 6: optional intelligence
+
+- [ ] Add an optional provider-independent AI tutor/recommender.
+- [ ] Keep core recording, map discovery and lessons usable without AI or network access.
+
+## Release gates
+
+A milestone is not complete because code exists. It must build, be tested, and have documented known limitations. Location tracking must be tested with screen off, process recreation, weak GPS, tunnels, urban canyons and battery constraints. No feature may reward speeding or unsafe driving.
