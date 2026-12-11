@@ -95,6 +95,25 @@ class TripDatabase(context: Context) :
         writableDatabase.update("trips", values, "id = ? AND ended_at IS NULL", arrayOf(tripId.toString()))
     }
 
+    fun getTrackPoints(tripId: Long): List<TripPoint> {
+        val points = mutableListOf<TripPoint>()
+        readableDatabase.rawQuery("SELECT recorded_at, latitude, longitude, accuracy_m FROM track_points WHERE trip_id = ? ORDER BY recorded_at ASC, id ASC", arrayOf(tripId.toString())).use { cursor ->
+            while (cursor.moveToNext()) points += TripPoint(cursor.getLong(0), cursor.getDouble(1), cursor.getDouble(2), if (cursor.isNull(3)) null else cursor.getFloat(3))
+        }
+        return points
+    }
+
+    fun getTripSummaries(): List<TripSummary> {
+        val trips = mutableListOf<Triple<Long, Long, Long?>>()
+        readableDatabase.rawQuery("SELECT id, started_at, ended_at FROM trips ORDER BY started_at DESC", null).use { cursor ->
+            while (cursor.moveToNext()) trips += Triple(cursor.getLong(0), cursor.getLong(1), if (cursor.isNull(2)) null else cursor.getLong(2))
+        }
+        return trips.map { (id, startedAt, endedAt) ->
+            val points = getTrackPoints(id)
+            TripSummary(id, startedAt, endedAt, points.size, TripStatsCalculator.calculate(points).distanceMeters)
+        }
+    }
+
     override fun close() {
         super.close()
     }
