@@ -11,9 +11,9 @@ Last updated: 2026-12-11
 - [x] Add a map screen with a development style source (not for production).
 - [x] Add runtime fine/coarse location permission flow.
 - [x] Display current location and reported horizontal accuracy (foreground screen only).
-- [ ] Add manual trip start/stop.
-- [ ] Implement foreground location service with persistent notification.
-- [ ] Persist timestamped GPS samples and trip metadata in Room.
+- [x] Add manual trip start/stop controls (initial prototype).
+- [x] Implement location foreground service with persistent notification (initial prototype; device validation pending).
+- [x] Persist timestamped GPS samples and trip metadata in local SQLite (Room migration remains open).
 - [ ] Render recorded track on the map.
 
 ## Milestone 2: trustworthy road discovery
