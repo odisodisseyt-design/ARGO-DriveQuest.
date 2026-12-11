@@ -4,10 +4,10 @@ import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.location.Location
+import android.content.Intent
 import android.content.BroadcastReceiver
 import android.content.IntentFilter
 import android.os.Build
-import androidx.core.content.ContextCompat
 import android.location.LocationListener
 import android.location.LocationManager
 import android.os.Bundle
@@ -51,6 +51,7 @@ class MainActivity : ComponentActivity() {
     private lateinit var locationManager: LocationManager
     private var locationUpdatesActive = false
     private var isRecording by mutableStateOf(false)
+    private var pendingTripStart = false
     private var recordingMessage by mutableStateOf("Поездка не записывается")
 
     private val recordingReceiver = object : BroadcastReceiver() {
@@ -90,7 +91,12 @@ class MainActivity : ComponentActivity() {
             if (hasLocationPermission) {
                 locationStatus = "Ищем спутники и сеть…"
                 startLocationUpdates()
+                if (pendingTripStart) {
+                    pendingTripStart = false
+                    startTripService()
+                }
             } else {
+                pendingTripStart = false
                 locationStatus = "Доступ к геолокации не предоставлен"
             }
         }
@@ -141,6 +147,7 @@ class MainActivity : ComponentActivity() {
             return
         }
         if (!hasLocationPermission()) {
+            pendingTripStart = true
             permissionLauncher.launch(
                 arrayOf(
                     Manifest.permission.ACCESS_FINE_LOCATION,
@@ -149,7 +156,12 @@ class MainActivity : ComponentActivity() {
             )
             return
         }
-        val startIntent = Intent(this, TripRecordingService::class.java).setAction(TripRecordingService.ACTION_START)
+        startTripService()
+    }
+
+    private fun startTripService() {
+        val startIntent = Intent(this, TripRecordingService::class.java)
+            .setAction(TripRecordingService.ACTION_START)
         ContextCompat.startForegroundService(this, startIntent)
         isRecording = true
         recordingMessage = "Запускаем запись поездки…"
@@ -319,7 +331,12 @@ private fun DriveQuestMapScreen(
                             )
                         }
                     }
-                    Button(onClick = onLocate) { Text("Моё место") }
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(onClick = onLocate) { Text("Моё место") }
+                        Button(onClick = onTripToggle) {
+                            Text(if (isRecording) "Завершить поездку" else "Начать поездку")
+                        }
+                    }
                 }
             }
         }
