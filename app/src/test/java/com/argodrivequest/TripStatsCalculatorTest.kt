@@ -20,7 +20,7 @@ class TripStatsCalculatorTest {
         assertTrue(result.distanceMeters in 110.0..112.5)
     }
     @Test fun ignoresDuplicateTimestamps() {
-        val result = TripStatsCalculator.calculate(listOf(TripPoint(1000, 52.0, 4.0, 5f), TripPoint(1000, 52.001, 4.0, 5f), TripPoint(11000, 52.001, 4.0, 5f)))
+        val result = TripStatsCalculator.calculate(listOf(TripPoint(1000, 52.0, 4.0, 5f), TripPoint(1000, 52.001, 4.0, 5f), TripPoint(11000, 52.0, 4.0, 5f)))
         assertEquals(2, result.acceptedPoints.size)
         assertEquals(0.0, result.distanceMeters, 0.01)
     }
