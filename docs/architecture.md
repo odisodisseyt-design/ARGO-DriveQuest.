@@ -7,7 +7,7 @@
 - **Map renderer:** MapLibre Native Android.
 - **Map data:** OpenStreetMap-derived data only under compatible attribution and usage terms.
 - **Location:** Android location APIs; evaluate Google Play services fused location as an optional implementation where available.
-- **Persistence:** Room/SQLite (to be added with trip recording).
+- **Persistence:** local SQLite via `SQLiteOpenHelper` for the first recording prototype. Evaluate migration to Room after the first end-to-end build and schema tests.
 - **Secrets:** Android Keystore for future local encryption keys.
 - **Networking:** none required for the initial local GPS recorder.
 
