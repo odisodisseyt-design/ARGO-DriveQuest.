@@ -14,7 +14,9 @@ Last updated: 2026-12-11
 - [x] Add manual trip start/stop controls (initial prototype).
 - [x] Implement location foreground service with persistent notification (initial prototype; device validation pending).
 - [x] Persist timestamped GPS samples and trip metadata in local SQLite (Room migration remains open).
-- [ ] Render recorded track on the map.
+- [x] Render a selected saved trip as a GeoJSON line on the map (device validation pending).
+- [x] Add a local trip-history panel with date, duration, sample count and filtered distance (device validation pending).
+- [x] Add unit tests for GPS distance calculation, poor accuracy and impossible jumps.
 
 ## Milestone 2: trustworthy road discovery
 

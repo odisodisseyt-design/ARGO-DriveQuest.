@@ -34,6 +34,7 @@ Do not add all these packages as empty abstractions before there is a concrete u
 5. A later map-matching stage associates validated traces with road-network segments.
 6. Only accepted, previously unseen segments update permanent discovery progress.
 7. User can stop the trip and inspect the saved track.
+8. The history view reads local trip summaries; a selected trace is filtered for display and approximate distance statistics. This filtering is not map matching and does not unlock roads.
 
 ## Trust boundaries
 
