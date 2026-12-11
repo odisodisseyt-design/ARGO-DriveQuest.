@@ -17,6 +17,8 @@ Last updated: 2026-12-11
 - [x] Render a selected saved trip as a GeoJSON line on the map (device validation pending).
 - [x] Add a local trip-history panel with date, duration, sample count and filtered distance (device validation pending).
 - [x] Add unit tests for GPS distance calculation, poor accuracy and impossible jumps.
+- [x] Fit the map camera to the selected saved trip (device validation pending).
+- [x] Preserve active trip state if Android recreates the sticky recording service (device validation pending).
 
 ## Milestone 2: trustworthy road discovery
 
