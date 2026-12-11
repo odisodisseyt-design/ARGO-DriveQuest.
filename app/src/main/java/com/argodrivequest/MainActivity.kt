@@ -4,6 +4,10 @@ import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.location.Location
+import android.content.BroadcastReceiver
+import android.content.IntentFilter
+import android.os.Build
+import androidx.core.content.ContextCompat
 import android.location.LocationListener
 import android.location.LocationManager
 import android.os.Bundle
@@ -46,6 +50,18 @@ class MainActivity : ComponentActivity() {
     private var map: MapLibreMap? = null
     private lateinit var locationManager: LocationManager
     private var locationUpdatesActive = false
+    private var isRecording by mutableStateOf(false)
+    private var recordingMessage by mutableStateOf("Поездка не записывается")
+
+    private val recordingReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            if (intent?.action == TripRecordingService.ACTION_RECORDING_STATE) {
+                isRecording = intent.getBooleanExtra(TripRecordingService.EXTRA_RECORDING, false)
+                recordingMessage = intent.getStringExtra(TripRecordingService.EXTRA_MESSAGE)
+                    ?: recordingMessage
+            }
+        }
+    }
     private var hasLocationPermission by mutableStateOf(false)
     private var locationStatus by mutableStateOf("Местоположение не определено")
     private var currentAccuracy by mutableStateOf<Float?>(null)
@@ -90,6 +106,9 @@ class MainActivity : ComponentActivity() {
                 DriveQuestMapScreen(
                     status = locationStatus,
                     accuracy = currentAccuracy,
+                    isRecording = isRecording,
+                    recordingMessage = recordingMessage,
+                    onTripToggle = ::onTripToggle,
                     onLocate = ::onLocatePressed,
                     onMapCreated = ::attachMapView
                 )
@@ -111,6 +130,29 @@ class MainActivity : ComponentActivity() {
                 if (hasLocationPermission) startLocationUpdates()
             }
         }
+    }
+
+    private fun onTripToggle() {
+        if (isRecording) {
+            val stopIntent = Intent(this, TripRecordingService::class.java).setAction(TripRecordingService.ACTION_STOP)
+            startService(stopIntent)
+            isRecording = false
+            recordingMessage = "Завершаем поездку…"
+            return
+        }
+        if (!hasLocationPermission()) {
+            permissionLauncher.launch(
+                arrayOf(
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION
+                )
+            )
+            return
+        }
+        val startIntent = Intent(this, TripRecordingService::class.java).setAction(TripRecordingService.ACTION_START)
+        ContextCompat.startForegroundService(this, startIntent)
+        isRecording = true
+        recordingMessage = "Запускаем запись поездки…"
     }
 
     private fun onLocatePressed() {
@@ -168,6 +210,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
+        val filter = IntentFilter(TripRecordingService.ACTION_RECORDING_STATE)
+        ContextCompat.registerReceiver(this, recordingReceiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
         mapView?.onStart()
     }
 
@@ -184,6 +228,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onStop() {
+        try { unregisterReceiver(recordingReceiver) } catch (_: IllegalArgumentException) { }
         mapView?.onStop()
         super.onStop()
     }
@@ -216,6 +261,9 @@ private fun DriveQuestTheme(content: @Composable () -> Unit) {
 private fun DriveQuestMapScreen(
     status: String,
     accuracy: Float?,
+    isRecording: Boolean,
+    recordingMessage: String,
+    onTripToggle: () -> Unit,
     onLocate: () -> Unit,
     onMapCreated: (MapView) -> Unit
 ) {
@@ -258,6 +306,11 @@ private fun DriveQuestMapScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(status, style = MaterialTheme.typography.bodyMedium)
+                        Text(
+                            recordingMessage,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                         if (accuracy != null) {
                             Text(
                                 "Последняя точность: ${accuracy.toInt()} м",
