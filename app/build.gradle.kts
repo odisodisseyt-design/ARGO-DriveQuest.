@@ -43,7 +43,7 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.10.0")
 
     // Map renderer only. A production style/tile source is a separate decision.
-    implementation("org.maplibre.gl:android-sdk:13.8.0")
+    implementation("org.maplibre.gl:android-sdk:13.5.5")
 
     debugImplementation("androidx.compose.ui:ui-tooling")
     testImplementation("junit:junit:4.13.2")
