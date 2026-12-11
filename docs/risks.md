@@ -7,6 +7,8 @@
 | Battery consumption | Poor user experience | Adaptive sampling, distance/time thresholds, profiling on real devices |
 | OSM tile/service misuse | Service blocks or unsustainable costs | Never assume public tile servers are unlimited; choose a compliant provider or operate a suitable tile pipeline |
 | Map data licensing/attribution | Legal or distribution issues | Record data provenance, licenses and attribution requirements before release |
+| Public routing demo dependency | Rate limiting or service access withdrawn | Use only for controlled prototype testing; production requires an agreed provider or self-hosted service |
+| Missing OSM node IDs in Valhalla graph | Cannot form stable app segment IDs | Build graph with `mjolnir.keep_osm_node_ids=true`; reject responses missing node identity |
 | Map matching complexity | Incorrect road segments | Valhalla request/response parser is unit-tested; gate by matched-point ratio, offsets, continuity, OSM node identity and driveable edge checks; benchmark against representative traces |
 | Road identity changes after map updates | Duplicate or lost discovery progress | Use OSM way/node identity, retain source data version, and define reconciliation rules for OSM edits/splits before release |
 | GPS spoofing | Cheated progress | Plausibility checks and server-independent local anti-abuse limits; avoid claiming perfect spoofing prevention |

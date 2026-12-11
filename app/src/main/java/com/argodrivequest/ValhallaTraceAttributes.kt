@@ -141,7 +141,8 @@ object ValhallaTraceAttributes {
         val edges = mutableListOf<ValhallaMatchedEdge>()
         var allEdgesDriveable = edgeArray.length() > 0
         for (index in 0 until edgeArray.length()) {
-            val edge = edgeArray.optJSONObject(index) ?: run {
+            val edge = edgeArray.optJSONObject(index)
+            if (edge == null) {
                 allEdgesDriveable = false
                 continue
             }

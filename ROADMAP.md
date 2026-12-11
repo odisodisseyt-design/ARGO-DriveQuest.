@@ -22,7 +22,7 @@ Last updated: 2026-12-11
 
 ## Milestone 2: trustworthy road discovery
 
-- [ ] Select and document a road-network data source and licensing model.
+- [x] Select Valhalla as the initial map-matching engine and document its graph requirements; production hosting/licensing plan remains open.
 - [x] Define a Valhalla-first map-matching contract and a conservative quality gate (thresholds provisional; real-trace calibration pending).
 - [x] Implement Valhalla trace_attributes request/response adapter and parser with unit tests.
 - [ ] Benchmark Valhalla, OSRM and GraphHopper on representative real sample traces.
