@@ -31,10 +31,11 @@ Do not add all these packages as empty abstractions before there is a concrete u
 2. App obtains the required location permission and starts a foreground service.
 3. Service records timestamped samples with accuracy and provider metadata.
 4. Validation rejects or flags low-quality samples; raw samples are not themselves proof that a road was travelled.
-5. A later map-matching stage associates validated traces with road-network segments.
-6. Only accepted, previously unseen segments update permanent discovery progress.
-7. User can stop the trip and inspect the saved track.
-8. The history view reads local trip summaries; a selected trace is filtered for display and approximate distance statistics. This filtering is not map matching and does not unlock roads. Selecting a saved trip fits the map camera to its trace. If Android recreates the sticky location service, onDestroy removes callbacks but does not close the active trip; explicit stop or permission failure closes it.
+5. A later map-matching stage associates validated traces with road-network segments. The initial adapter contract targets Valhalla `trace_attributes`; use OSM `way_id` plus canonicalized begin/end OSM node IDs as the app identity, never Valhalla's graph-build-specific `edge.id`. Store the OSM/graph data version separately.
+6. A trace must pass an explicit quality gate before any segment can affect discovery: minimum sample count, matched-point ratio, offset limits, no unresolved discontinuities, and only driveable edges. Initial thresholds are provisional and must be calibrated against real traces before release.
+7. Only accepted, previously unseen segments update permanent discovery progress.
+8. User can stop the trip and inspect the saved track.
+9. The history view reads local trip summaries; a selected trace is filtered for display and approximate distance statistics. This filtering is not map matching and does not unlock roads. Selecting a saved trip fits the map camera to its trace. If Android recreates the sticky location service, onDestroy removes callbacks but does not close the active trip; explicit stop or permission failure closes it.
 
 ## Trust boundaries
 

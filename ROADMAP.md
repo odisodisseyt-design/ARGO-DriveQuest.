@@ -23,8 +23,10 @@ Last updated: 2026-12-11
 ## Milestone 2: trustworthy road discovery
 
 - [ ] Select and document a road-network data source and licensing model.
-- [ ] Evaluate Valhalla, OSRM and GraphHopper map matching on real sample traces.
-- [ ] Build a road-segment model with stable identifiers.
+- [x] Define a Valhalla-first map-matching contract and a conservative quality gate (thresholds provisional; real-trace calibration pending).
+- [ ] Benchmark Valhalla, OSRM and GraphHopper on representative real sample traces.
+- [x] Add direction-independent OSM way/node road-segment identity; keep graph data version separate.
+- [ ] Persist accepted road-segment discoveries and per-trip match evidence.
 - [ ] Filter poor accuracy, stationary drift, impossible jumps and non-driving transport.
 - [ ] Open only road segments supported by validated traces.
 - [ ] Award discovery XP once per unique segment.

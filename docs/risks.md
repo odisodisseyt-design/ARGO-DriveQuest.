@@ -7,7 +7,8 @@
 | Battery consumption | Poor user experience | Adaptive sampling, distance/time thresholds, profiling on real devices |
 | OSM tile/service misuse | Service blocks or unsustainable costs | Never assume public tile servers are unlimited; choose a compliant provider or operate a suitable tile pipeline |
 | Map data licensing/attribution | Legal or distribution issues | Record data provenance, licenses and attribution requirements before release |
-| Map matching complexity | Incorrect road segments | Benchmark Valhalla, OSRM and GraphHopper against representative traces |
+| Map matching complexity | Incorrect road segments | Valhalla-first adapter contract; gate by match ratio, offset, continuity and driveable edge checks; benchmark against representative traces |
+| Road identity changes after map updates | Duplicate or lost discovery progress | Use OSM way/node identity, retain source data version, and define reconciliation rules for OSM edits/splits before release |
 | GPS spoofing | Cheated progress | Plausibility checks and server-independent local anti-abuse limits; avoid claiming perfect spoofing prevention |
 | Driver distraction | Safety risk | Minimal driving UI; disable learning, photo and configuration interactions while moving |
 | AI-generated incorrect traffic rules | Safety/legal risk | AI is optional; use verified, versioned rule content and human review |
