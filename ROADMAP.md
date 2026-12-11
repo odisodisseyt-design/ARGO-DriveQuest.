@@ -6,11 +6,11 @@ Last updated: 2026-12-11
 
 - [x] Create repository and document product direction.
 - [x] Add native Android/Compose project scaffold.
-- [x] Add MapLibre dependency (integration still pending).
+- [x] Add MapLibre dependency and embed the native map view.
 - [ ] Verify Gradle sync and debug build in Android Studio.
-- [ ] Add a map screen with a deliberately selected development style source.
-- [ ] Add runtime location permission flow.
-- [ ] Display current location and accuracy.
+- [x] Add a map screen with a development style source (not for production).
+- [x] Add runtime fine/coarse location permission flow.
+- [x] Display current location and reported horizontal accuracy (foreground screen only).
 - [ ] Add manual trip start/stop.
 - [ ] Implement foreground location service with persistent notification.
 - [ ] Persist timestamped GPS samples and trip metadata in Room.
