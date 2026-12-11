@@ -137,7 +137,7 @@ class TripRecordingService : Service() {
         } catch (_: Exception) {
             // Service may be stopping after location permission was revoked.
         }
-        tripId?.let(database::finishTrip)
+        (tripId ?: database.activeTripId())?.let(database::finishTrip)
         tripId = null
         sendStateBroadcast(recording = false, message = "Поездка завершена")
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
