@@ -179,7 +179,7 @@ object ValhallaTraceAttributes {
             edges = edges,
             quality = MatchedTraceQuality(
                 inputPointCount = inputPointCount,
-                matchedPointCount = matchedCount,
+                matchedPointCount = if (matchedArray.length() == inputPointCount) matchedCount else -1,
                 meanOffsetMeters = meanOffset,
                 maxOffsetMeters = if (offsetCount == matchedCount && offsetCount > 0) maxOffset else Double.NaN,
                 discontinuityCount = discontinuities,
